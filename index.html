@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="kz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Саки Суши Алматы — суши, пицца, рыбные блюда, лагман, национальная кухня. Доставка по городу. Банкет зал, каraoke кабинки.">
+  <title>Саки Суши — Алматы | Суши, Пицца, Восточная кухня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a href="#home" class="nav-logo">
+      <img src="images/logo.png" alt="Саки Суши">
+      <div class="logo-txt">
+        <span class="logo-name">САКИ СУШИ</span>
+        <span class="logo-city">АЛМАТЫ</span>
+      </div>
+    </a>
+
+    <!-- Nav links -->
+    <ul class="nav-links">
+      <li><a href="#home"     data-i18n="nav.home">Главная</a></li>
+      <li><a href="#menu"     data-i18n="nav.menu">Меню</a></li>
+      <li><a href="#sets"     data-i18n="nav.sets">Сеты</a></li>
+      <li><a href="#facilities" data-i18n="nav.facilities">Залы</a></li>
+      <li><a href="#contacts" data-i18n="nav.contacts">Контакты</a></li>
+    </ul>
+
+    <!-- Right side -->
+    <div class="nav-right">
+      <button class="cart-nav-btn" onclick="openCart()" title="Себет / Корзина">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <div class="cart-badge" id="cart-badge">0</div>
+      </button>
+      <div class="lang">
+        <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn active" data-lang="kz" onclick="setLang('kz')">ҚЗ</button>
+      </div>
+      <a href="https://wa.me/77077585358" target="_blank" class="nav-wa btn">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home"       onclick="toggleMobileMenu()" data-i18n="nav.home">Главная</a>
+  <a href="#menu"       onclick="toggleMobileMenu()" data-i18n="nav.menu">Меню</a>
+  <a href="#sets"       onclick="toggleMobileMenu()" data-i18n="nav.sets">Сеты</a>
+  <a href="#facilities" onclick="toggleMobileMenu()" data-i18n="nav.facilities">Залы</a>
+  <a href="#contacts"   onclick="toggleMobileMenu()" data-i18n="nav.contacts">Контакты</a>
+  <a href="https://wa.me/77077585358" target="_blank" class="mob-wa">
+    📱 WhatsApp
+  </a>
+  <div class="mob-lang">
+    <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn active" data-lang="kz" onclick="setLang('kz')">ҚЗ</button>
+  </div>
+</div>
+
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-pattern"></div>
+
+  <div class="hero-content">
+    <!-- Logos -->
+    <div class="hero-logo-wrap">
+      <img src="images/logo.png" alt="Саки Суши" class="hero-logo">
+      <img src="images/logo2.jpg" alt="Dostar Cafe" class="hero-logo2">
+    </div>
+
+    <div class="hero-badge" data-i18n="hero.badge">🚗 Доставка по всему Алматы</div>
+
+    <h1>
+      <span data-i18n="hero.h1a">САКИ</span><br>
+      <span data-i18n="hero.h1b">СУШИ</span>
+    </h1>
+    <div class="hero-city-label" data-i18n="hero.city">АЛМАТЫ</div>
+    <p class="hero-desc" data-i18n="hero.desc">Суши · Пицца · Рыбные блюда · Лагман · Национальная кухня</p>
+
+    <!-- Info pills -->
+    <div class="hero-pills">
+      <div class="pill">
+        <span class="pi">🕙</span>
+        <span data-i18n="hero.p1">Ежедневно</span>&nbsp;<strong data-i18n="hero.p1v">10:00 — 00:00</strong>
+      </div>
+      <div class="pill">
+        <span class="pi">🚗</span>
+        <span data-i18n="hero.p2">Доставка по городу</span>
+      </div>
+      <div class="pill">
+        <span class="pi">🍱</span>
+        <span data-i18n="hero.p3">Сеты</span>&nbsp;<strong data-i18n="hero.p3v">от 5 000 тг</strong>
+      </div>
+      <div class="pill">
+        <span class="pi">🎉</span>
+        <span data-i18n="hero.p4">Банкет до</span>&nbsp;<strong data-i18n="hero.p4v">150 человек</strong>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-gold" data-i18n="hero.btn1">Смотреть меню</a>
+      <a href="https://wa.me/77077585358" target="_blank" class="btn btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-i18n="hero.btn2">Заказать в WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span data-i18n="hero.scroll">прокрутите вниз</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+
+<!-- ===== FEATURES ===== -->
+<section class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feat-card">
+        <span class="feat-icon">🕙</span>
+        <div class="feat-title" data-i18n="feat.f1t">Ежедневно</div>
+        <div class="feat-desc" data-i18n="feat.f1d">10:00 — 00:00 без выходных</div>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🚗</span>
+        <div class="feat-title" data-i18n="feat.f2t">Доставка по городу</div>
+        <div class="feat-desc" data-i18n="feat.f2d">Быстро и горячо по всему Алматы</div>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🏛️</span>
+        <div class="feat-title" data-i18n="feat.f3t">Банкет зал</div>
+        <div class="feat-desc" data-i18n="feat.f3d">2 этаж · до 150 гостей</div>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🎤</span>
+        <div class="feat-title" data-i18n="feat.f4t">Кабинки Karaoke</div>
+        <div class="feat-desc" data-i18n="feat.f4d">10–20 чел · приватный отдых</div>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🍱</span>
+        <div class="feat-title" data-i18n="feat.f5t">Сеты выгодно</div>
+        <div class="feat-desc" data-i18n="feat.f5d">Суши + Пицца от 5 000 тг</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== MENU ===== -->
+<section id="menu" class="menu-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" data-i18n="menuSec.tag">Наше меню</div>
+      <h2 class="section-title">
+        <span data-i18n="menuSec.title">ПОЛНОЕ</span>&nbsp;<span data-i18n="menuSec.titleS">МЕНЮ</span>
+      </h2>
+      <div class="gold-bar"></div>
+      <p class="section-sub" data-i18n="menuSec.sub">Казахская, восточная, европейская кухня и японские суши</p>
+    </div>
+
+    <!-- Menu gallery -->
+    <p style="text-align:center;color:var(--gray);font-size:0.78rem;margin-bottom:12px;letter-spacing:1px" data-i18n="menuSec.galleryHint">Страницы меню — нажмите для увеличения</p>
+    <div class="menu-gallery">
+      <img src="images/menu/menu1.jpg" alt="Меню 1" onclick="openLightbox(this.src)">
+      <img src="images/menu/menu2.jpg" alt="Меню 2" onclick="openLightbox(this.src)">
+      <img src="images/menu/menu3.jpg" alt="Меню 3" onclick="openLightbox(this.src)">
+      <img src="images/menu/menu4.jpg" alt="Меню 4" onclick="openLightbox(this.src)">
+      <img src="images/menu/menu5.jpg" alt="Меню 5" onclick="openLightbox(this.src)">
+      <img src="images/menu/menu6.jpg" alt="Меню 6" onclick="openLightbox(this.src)">
+      <img src="images/menu/menu7.jpg" alt="Меню 7" onclick="openLightbox(this.src)">
+      <img src="images/menu/menu8.jpg" alt="Меню 8" onclick="openLightbox(this.src)">
+    </div>
+
+    <!-- Accordion menu -->
+    <div class="menu-accordion" id="menu-accordion"></div>
+
+    <p class="menu-note" data-i18n="menuSec.note">* Цена указана за порцию · Обслуживание 10%</p>
+  </div>
+</section>
+
+
+<!-- ===== SETS ===== -->
+<section id="sets" class="sets-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" data-i18n="setsSec.tag">Специальные предложения</div>
+      <h2 class="section-title">
+        <span data-i18n="setsSec.title">НАШИ</span>&nbsp;<span data-i18n="setsSec.titleS">СЕТЫ</span>
+      </h2>
+      <div class="gold-bar"></div>
+      <p class="section-sub" data-i18n="setsSec.sub">Суши + Пицца + Закуски — всё в одном наборе по выгодной цене</p>
+    </div>
+
+    <div class="sets-grid" id="sets-grid"></div>
+  </div>
+</section>
+
+
+<!-- ===== FACILITIES ===== -->
+<section id="facilities" class="facilities-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" data-i18n="facSec.tag">Для ваших мероприятий</div>
+      <h2 class="section-title">
+        <span data-i18n="facSec.title">НАШИ</span>&nbsp;<span data-i18n="facSec.titleS">ЗАЛЫ</span>
+      </h2>
+      <div class="gold-bar"></div>
+      <p class="section-sub" data-i18n="facSec.sub">Организуем праздник любого масштаба</p>
+    </div>
+
+    <div class="fac-grid">
+
+      <!-- Banquet Hall -->
+      <div class="fac-card">
+        <div class="fac-header">
+          <span class="fac-icon">🏛️</span>
+          <div class="fac-title" data-i18n="banquet.title">Банкетный зал</div>
+          <div class="fac-cap" data-i18n="banquet.cap">👥 до 150 человек · 2 этаж</div>
+        </div>
+        <div class="fac-body">
+          <p class="fac-desc" data-i18n="banquet.desc">Просторный банкетный зал на 2 этаже ресторана идеально подходит для свадеб, корпоративов, юбилеев и любых торжеств. Вместительность до 150 гостей, уютная атмосфера, полный сервис.</p>
+          <ul class="fac-list">
+            <li><span class="ck">✦</span> <span data-i18n="banquet.f1">Вместимость до 150 гостей</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="banquet.f2">2 этаж ресторана</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="banquet.f3">Декорирование зала</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="banquet.f4">Специальное банкетное меню</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="banquet.f5">Полный ресторанный сервис</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="banquet.f6">Аренда доступна</span></li>
+          </ul>
+        </div>
+        <div class="fac-footer">
+          <a href="https://wa.me/77077585358?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B0%D0%BD%D0%BA%D0%B5%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%BB" target="_blank" class="btn btn-gold" data-i18n="banquet.cta">Забронировать зал</a>
+        </div>
+      </div>
+
+      <!-- Karaoke cabins -->
+      <div class="fac-card">
+        <div class="fac-header">
+          <span class="fac-icon">🎤</span>
+          <div class="fac-title" data-i18n="karaoke.title">Кабинки с Karaoke</div>
+          <div class="fac-cap" data-i18n="karaoke.cap">🎤 10–20 человек · приватно</div>
+        </div>
+        <div class="fac-body">
+          <p class="fac-desc" data-i18n="karaoke.desc">Уютные приватные кабинки для отдыха с друзьями или коллегами. Пойте любимые песни в комфортной обстановке. Отличный выбор для компаний от 10 до 20 человек.</p>
+          <ul class="fac-list">
+            <li><span class="ck">✦</span> <span data-i18n="karaoke.f1">Приватные кабинки</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="karaoke.f2">Профессиональная аудиосистема</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="karaoke.f3">Большой выбор песен (KZ/RU/EN)</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="karaoke.f4">Компании 10–20 человек</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="karaoke.f5">Удобное время резерва</span></li>
+            <li><span class="ck">✦</span> <span data-i18n="karaoke.f6">Вкусное меню рядом</span></li>
+          </ul>
+        </div>
+        <div class="fac-footer">
+          <a href="https://wa.me/77077585358?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%BA%D1%83%20%D0%BA%D0%B0%D1%80%D0%B0%D0%BE%D0%BA%D0%B5" target="_blank" class="btn btn-gold" data-i18n="karaoke.cta">Забронировать кабинку</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== LOCATION ===== -->
+<section id="contacts" class="location-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" data-i18n="locSec.tag">Как нас найти</div>
+      <h2 class="section-title">
+        <span data-i18n="locSec.title">АДРЕС И</span>&nbsp;<span data-i18n="locSec.titleS">КОНТАКТЫ</span>
+      </h2>
+      <div class="gold-bar"></div>
+      <p class="section-sub" data-i18n="locSec.sub">Ждём вас каждый день</p>
+    </div>
+
+    <div class="loc-grid">
+      <!-- Info -->
+      <div>
+        <h3 class="loc-info-title">САКИ СУШИ АЛМАТЫ</h3>
+
+        <div class="loc-card">
+          <div class="loc-card-icon">📍</div>
+          <div class="loc-card-text">
+            <h4 data-i18n="locAddr.h">Адрес</h4>
+            <p data-i18n="locAddr.v">мкр. Туркестан, 76в, Алматы</p>
+          </div>
+        </div>
+
+        <div class="loc-card">
+          <div class="loc-card-icon">🕙</div>
+          <div class="loc-card-text">
+            <h4 data-i18n="locHours.h">Режим работы</h4>
+            <p data-i18n="locHours.v">Ежедневно: 10:00 — 00:00</p>
+          </div>
+        </div>
+
+        <div class="loc-card">
+          <div class="loc-card-icon">📱</div>
+          <div class="loc-card-text">
+            <h4 data-i18n="locPhone.h">WhatsApp / Телефон</h4>
+            <p><a href="tel:+77077585358" data-i18n="locPhone.v">+7 707 758 53 58</a></p>
+          </div>
+        </div>
+
+        <div class="loc-card">
+          <div class="loc-card-icon">📸</div>
+          <div class="loc-card-text">
+            <h4>Instagram</h4>
+            <p><a href="https://www.instagram.com/sakisushi_almaty" target="_blank">@sakisushi_almaty</a></p>
+          </div>
+        </div>
+
+        <div class="loc-btns">
+          <a href="https://2gis.kz/almaty/geo/70000001066506546" target="_blank" class="btn btn-outline" data-i18n="loc2gis">Открыть в 2GIS</a>
+          <a href="https://wa.me/77077585358" target="_blank" class="btn btn-wa">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-i18n="locWa">Написать в WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-container">
+        <iframe
+          src="https://maps.google.com/maps?q=%D0%BC%D0%BA%D1%80+%D0%A2%D1%83%D1%80%D0%BA%D0%B5%D1%81%D1%82%D0%B0%D0%BD+76%D0%B2+%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&output=embed&hl=ru"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Саки Суши Алматы на карте">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== INSTAGRAM ===== -->
+<section class="insta-section">
+  <div class="container">
+    <div class="insta-inner">
+      <div class="section-tag" data-i18n="instaSec.tag">Мы в Instagram</div>
+      <h2 class="section-title" style="margin-top:12px">
+        <span data-i18n="instaSec.title">СЛЕДИТЕ ЗА</span>&nbsp;<span data-i18n="instaSec.titleS">НАМИ</span>
+      </h2>
+      <div class="gold-bar"></div>
+      <p class="section-sub" style="margin-top:14px" data-i18n="instaSec.sub">Новинки меню, акции, фото и видео из ресторана</p>
+      <a href="https://www.instagram.com/sakisushi_almaty" target="_blank" class="insta-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        <span data-i18n="instaSec.btn">Подписаться @sakisushi_almaty</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div>
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Саки Суши">
+          <div class="footer-brand-text">
+            <h3>САКИ СУШИ</h3>
+            <p data-i18n="footerDesc">Ресторан суши, пиццы и восточной кухни в сердце Алматы</p>
+            <p style="margin-top:8px;font-size:0.75rem;color:#555">мкр. Туркестан, 76в · Алматы</p>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px">
+          <img src="images/logo2.jpg" alt="Dostar Cafe" style="width:40px;height:40px;border-radius:50%;object-fit:contain;border:1px solid rgba(255,255,255,0.1)">
+          <span style="font-size:0.73rem;color:#555;align-self:center;line-height:1.3">Dostar<br>Cafe Group</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="footer-col">
+        <h4 data-i18n="footerLinks.title">Навигация</h4>
+        <ul class="footer-links">
+          <li><a href="#home"       data-i18n="nav.home">Главная</a></li>
+          <li><a href="#menu"       data-i18n="nav.menu">Меню</a></li>
+          <li><a href="#sets"       data-i18n="nav.sets">Сеты</a></li>
+          <li><a href="#facilities" data-i18n="nav.facilities">Залы</a></li>
+          <li><a href="#contacts"   data-i18n="nav.contacts">Контакты</a></li>
+        </ul>
+      </div>
+
+      <!-- Contacts -->
+      <div class="footer-col">
+        <h4 data-i18n="footerContact.title">Контакты</h4>
+        <div class="footer-contact-item">📍 <span>мкр. Туркестан, 76в</span></div>
+        <div class="footer-contact-item">🕙 <span>10:00 — 00:00, ежедневно</span></div>
+        <div class="footer-contact-item">📱 <a href="tel:+77077585358">+7 707 758 53 58</a></div>
+        <div class="footer-contact-item">
+          📸 <a href="https://www.instagram.com/sakisushi_almaty" target="_blank">@sakisushi_almaty</a>
+        </div>
+        <div style="margin-top:14px">
+          <a href="https://2gis.kz/almaty/geo/70000001066506546" target="_blank"
+             style="font-size:0.8rem;color:var(--gold);text-decoration:underline">
+            📍 Открыть в 2GIS
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p data-i18n="footerCopy">© 2024 Саки Суши Алматы. Все права защищены.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/sakisushi_almaty" target="_blank" class="soc-btn" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://wa.me/77077585358" target="_blank" class="soc-btn" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<div class="wa-float">
+  <div class="wa-tip" data-i18n="waTooltip">Написать нам</div>
+  <a href="https://wa.me/77077585358" target="_blank" class="wa-btn" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+
+<!-- ===== CART OVERLAY + SIDEBAR ===== -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-head">
+    <h3>🛒 <span data-i18n-cart-title>Себет</span></h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+
+  <div class="cart-empty" id="cart-empty">
+    <div class="cart-empty-icon">🛒</div>
+    <p data-i18n-cart-empty>Себет бос.<br>Мәзірден тағам қосыңыз!</p>
+  </div>
+
+  <div class="cart-items-list" id="cart-items-list" style="display:none"></div>
+
+  <div class="cart-foot" id="cart-foot" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label" data-i18n-cart-total>Жалпы сомасы:</span>
+      <span class="cart-total-val" id="cart-total-val">0 тг</span>
+    </div>
+    <button class="cart-checkout-btn" onclick="openCheckout()" data-i18n-cart-order>Тапсырыс беру →</button>
+    <button class="cart-clear-btn" onclick="clearCart()" data-i18n-cart-clear>Себетті тазалау</button>
+  </div>
+</div>
+
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal-box">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">📋 Тапсырысты рәсімдеу</div>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+
+    <!-- Steps -->
+    <div class="modal-steps">
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div class="step-dot active" id="step-dot-1">1</div>
+        <span class="step-label" data-i18n-step1>Деректер</span>
+      </div>
+      <div class="step-line" id="step-line-1"></div>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div class="step-dot" id="step-dot-2">2</div>
+        <span class="step-label" data-i18n-step2>Төлем</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: Form -->
+    <div id="checkout-step1">
+      <div class="modal-body">
+
+        <!-- Order summary -->
+        <div class="order-summary" id="step1-summary"></div>
+
+        <!-- Name -->
+        <div class="form-group">
+          <label class="form-label" data-i18n-name>👤 Атыңыз</label>
+          <input id="order-name" class="form-input" type="text" placeholder="Айгерім">
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label class="form-label" data-i18n-phone>📱 Телефон нөміріңіз</label>
+          <input id="order-phone" class="form-input" type="tel" placeholder="+7 777 123 45 67">
+        </div>
+
+        <!-- Delivery type -->
+        <div class="form-group">
+          <label class="form-label" data-i18n-deltype>📦 Жеткізу түрі</label>
+          <div class="delivery-opts">
+            <label class="delivery-opt">
+              <input type="radio" name="delivery" value="delivery" checked>
+              <div class="delivery-opt-box">
+                <span class="del-icon">🚗</span>
+                <span class="del-label" data-i18n-del-delivery>Жеткізу</span>
+                <span class="del-sub" data-i18n-del-delivery-sub>Мекенжайға</span>
+              </div>
+            </label>
+            <label class="delivery-opt">
+              <input type="radio" name="delivery" value="pickup">
+              <div class="delivery-opt-box">
+                <span class="del-icon">🛍</span>
+                <span class="del-label" data-i18n-del-pickup>Алып кету</span>
+                <span class="del-sub" data-i18n-del-pickup-sub>Мейрамханадан</span>
+              </div>
+            </label>
+            <label class="delivery-opt">
+              <input type="radio" name="delivery" value="dine">
+              <div class="delivery-opt-box">
+                <span class="del-icon">🍽</span>
+                <span class="del-label" data-i18n-del-dine>Залда</span>
+                <span class="del-sub" data-i18n-del-dine-sub>Орынды алу</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Address (shown for delivery) -->
+        <div class="form-group">
+          <label class="form-label" data-i18n-address>📍 Мекенжай</label>
+          <input id="order-address" class="form-input" type="text" placeholder="мкр Алатау, 12-үй, 34-пәтер">
+        </div>
+
+        <!-- Comment -->
+        <div class="form-group">
+          <label class="form-label" data-i18n-comment>💬 Ескертпе (міндетті емес)</label>
+          <textarea id="order-comment" class="form-input" rows="2" placeholder="Тілектеріңізді жазыңыз..." style="resize:vertical"></textarea>
+        </div>
+
+      </div>
+      <div class="modal-footer" id="modal-footer">
+        <button class="modal-back" id="modal-back-btn" onclick="goPrevStep()">← Артқа</button>
+        <button class="modal-next" id="modal-next-btn" onclick="goNextStep()">Төлемге өту →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Payment -->
+    <div id="checkout-step2" style="display:none">
+      <div class="modal-body">
+
+        <!-- Order summary -->
+        <div class="order-summary" id="step2-summary"></div>
+
+        <!-- Payment method selection -->
+        <div class="form-group">
+          <label class="form-label" data-i18n-paymethod>💳 Төлем әдісін таңдаңыз</label>
+          <div class="pay-methods">
+            <div class="pay-card selected" id="pay-kaspi" onclick="selectPayMethod('kaspi')">
+              <span class="pay-logo">🟠</span>
+              <div class="pay-name">Kaspi Pay</div>
+              <div class="pay-desc">Kaspi.kz арқылы</div>
+            </div>
+            <div class="pay-card" id="pay-halyk" onclick="selectPayMethod('halyk')">
+              <span class="pay-logo">🟢</span>
+              <div class="pay-name">Halyk Bank</div>
+              <div class="pay-desc">Homebank арқылы</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic instructions -->
+        <div id="pay-instructions"></div>
+
+        <!-- WhatsApp confirm button -->
+        <button class="confirm-wa-btn" onclick="sendOrderToWhatsApp()">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span data-i18n-send-wa>Чекті WhatsApp-қа жіберу ✅</span>
+        </button>
+
+        <p style="text-align:center;color:var(--gray);font-size:0.75rem;margin-top:12px" data-i18n-wa-hint>
+          Тапсырыс WhatsApp-та сатушыға жіберіледі.<br>Чек скриншотын хабарламаға тіркеңіз.
+        </p>
+
+        <div style="padding:0 0 4px">
+          <button class="modal-back" onclick="goPrevStep()" style="width:100%;margin-top:10px" data-i18n-back-btn>← Артқа</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt="Menu">
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
